@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuneBar — In-Game Music Overlay for YouTube Music, Spotify &amp; SoundCloud</title>
+  <meta name="description" content="Click-through floating music overlay with adaptive song colors, queue drawer, lyrics strip, and native Minecraft 26.2/26.3 Fabric HUD." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        <span>TuneBar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#games">Games</a>
+        <a href="#pricing">Free vs Pro</a>
+        <a href="#download">Setup</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a href="#pricing" class="btn btn-primary">Get TuneBar Pro</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="pill-tag">Works with YouTube Music &bull; Spotify Web &bull; SoundCloud</div>
+      <h1>Your music bar, floating cleanly over <span class="accent-text">every game</span>.</h1>
+      <p>
+        Control playback, jump tracks in your queue, view live lyrics, and unlock adaptive song-matched themes
+        without alt-tabbing out of Minecraft, Rocket League, Valorant, or CS2.
+      </p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">Download Free</a>
+        <a href="#pricing" class="btn btn-ghost">Unlock Pro Themes &mdash; $4.99</a>
+      </div>
+
+      <!-- Interactive Live Bar Preview -->
+      <div class="demo-stage">
+        <div class="demo-controls-top">
+          <div class="chip-group" id="songChips">
+            <button class="chip active" data-preset="neon">Spotify &bull; Midnight Synth</button>
+            <button class="chip" data-preset="ember">YTM &bull; Sunset Drive</button>
+            <button class="chip" data-preset="matcha">SoundCloud &bull; Lo-Fi Forest</button>
+            <button class="chip" data-preset="violet">YTM &bull; Royal Bass</button>
+          </div>
+          <div class="tier-toggle" role="group" aria-label="Preview tier">
+            <button class="tier-btn active" id="tierProBtn">Pro (Adaptive Colors)</button>
+            <button class="tier-btn" id="tierFreeBtn">Free (Default Dark)</button>
+          </div>
+        </div>
+
+        <div class="tunebar-pill">
+          <div class="tb-row1">
+            <div class="tb-art" id="demoArt">MS</div>
+            <div class="tb-meta">
+              <div class="tb-title" id="demoTitle">Midnight City Synthwave</div>
+              <div class="tb-artist" id="demoArtist">Spotify &bull; Neon Pulse</div>
+            </div>
+            <div class="tb-btns">
+              <button class="tb-icon on" id="demoShufBtn" title="Shuffle">&#x1F500;</button>
+              <button class="tb-icon" title="Previous">&#9198;</button>
+              <button class="tb-play" id="demoPlayBtn" title="Play / Pause">&#10074;&#10074;</button>
+              <button class="tb-icon" title="Next">&#9197;</button>
+              <button class="tb-icon on" id="demoRepBtn" title="Repeat">&#128257;</button>
+              <button class="tb-icon on" id="demoLikeBtn" title="Like">&#9829;</button>
+              <button class="tb-icon" id="demoQueueBtn" title="Up Next Queue">&#9776;</button>
+            </div>
+          </div>
+
+          <div class="tb-row2">
+            <button class="tb-skip" id="demoBack10">-10s</button>
+            <span class="tb-time" id="demoCur">1:18</span>
+            <div class="tb-seek" id="demoSeekWrap" title="Click to seek preview">
+              <div class="tb-seek-fill" id="demoSeekFill"></div>
+            </div>
+            <span class="tb-time" id="demoDur">3:24</span>
+            <button class="tb-skip" id="demoFwd10">+10s</button>
+          </div>
+
+          <div class="tb-lyric" id="demoLyric">&ldquo;Cruising through the neon skyline tonight...&rdquo;</div>
+        </div>
+
+        <div class="tb-queue hidden" id="demoQueueDrawer">
+          <div class="tb-queue-row" data-idx="0"><span>1. Hyperdrive &mdash; Kavinsky</span><span>3:12</span></div>
+          <div class="tb-queue-row" data-idx="1"><span>2. Ocean Floor &mdash; Basswave</span><span>2:49</span></div>
+          <div class="tb-queue-row" data-idx="2"><span>3. Rainy Lobby &mdash; Chillhop</span><span>3:04</span></div>
+        </div>
+
+        <p class="demo-caption" id="demoCaption">
+          Live Pro preview: click tracks above or toggle Free vs Pro to compare adaptive song colors!
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="wrap">
+      <h2 class="sec-title">Built for Zero-Interruption Gaming</h2>
+      <p class="sec-sub">Three connected tools working locally over loopback WebSockets on your own PC.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Click-Through Until Unlocked</h3>
+          <p>Never eats accidental mouse clicks mid-fight. Press <strong>F8</strong> (or any custom key/mouse side button) to unlock, adjust music, and snap focus straight back to your game.</p>
+        </div>
+        <div class="card">
+          <h3>Full Controls, Queue &amp; Lyrics</h3>
+          <p>Play/Pause, Seek (-10s/+10s), Volume, Like/Dislike, Shuffle, Repeat, expandable Up Next queue drawer, and 1-line synced lyrics across Full, Mini, and Toast styles.</p>
+        </div>
+        <div class="card">
+          <h3>Native Minecraft Fabric HUD</h3>
+          <p>Includes dedicated Fabric client mods for Minecraft <strong>26.3</strong> &amp; <strong>26.2</strong> that render crisp in-game even in Exclusive Fullscreen while auto-hiding the desktop bar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="wrap">
+      <h2 class="sec-title">Supported Games &amp; Players</h2>
+      <p class="sec-sub">
+        TuneBar uses a topmost Windows overlay with <strong>no game memory injection</strong>, keeping anti-cheats happy. Run non-Minecraft games in <strong>Borderless Windowed</strong> mode.
+      </p>
+      <div class="games-wrap">
+        <span class="game-badge native">Minecraft Java 26.3 &amp; 26.2 (Native Fullscreen HUD)</span>
+        <span class="game-badge">Rocket League (Borderless)</span>
+        <span class="game-badge">Valorant (Borderless)</span>
+        <span class="game-badge">Counter-Strike 2 (Borderless)</span>
+        <span class="game-badge">Fortnite (Borderless)</span>
+        <span class="game-badge">League of Legends</span>
+        <span class="game-badge">GTA V / FiveM</span>
+        <span class="game-badge">Roblox</span>
+        <span class="game-badge">Terraria &amp; Stardew Valley</span>
+      </div>
+    </section>
+
+    <section id="pricing" class="wrap">
+      <h2 class="sec-title">Simple Free Edition &amp; One-Time Pro Key</h2>
+      <p class="sec-sub">No subscriptions. Use every playback control for free, or buy one lifetime key for Adaptive Song Colors &amp; Pro Themes.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>TuneBar Free</h3>
+          <div class="price-num">$0 <span>forever</span></div>
+          <ul class="check-list">
+            <li>YouTube Music, Spotify Web &amp; SoundCloud bridge</li>
+            <li>Play/Pause, Skip, Seek bar, -10s/+10s &amp; Volume</li>
+            <li>Shuffle, Repeat, Like/Dislike, Queue &amp; Lyrics</li>
+            <li>Full, Mini Pill &amp; Toast display styles</li>
+            <li>Minecraft 26.3 &amp; 26.2 Fabric HUD (Default Dark)</li>
+            <li class="locked">Adaptive Song Colors (album-art matching)</li>
+            <li class="locked">Pro Presets &amp; Custom Accent Picker</li>
+          </ul>
+          <a href="#download" class="btn btn-ghost">Download Free</a>
+        </div>
+
+        <div class="price-card pro">
+          <h3>TuneBar Pro</h3>
+          <div class="price-num">$4.99 <span>one-time lifetime key</span></div>
+          <ul class="check-list">
+            <li>Everything in TuneBar Free</li>
+            <li><strong>Adaptive Song Colors</strong> (bar &amp; accent match each track)</li>
+            <li>Midnight Neon, Sunset Ember, Matcha Forest &amp; Royal Violet</li>
+            <li>Custom Accent Color picker</li>
+            <li>Automatically syncs unlocked colors to your Minecraft HUD</li>
+          </ul>
+          <a href="#" id="gumroadBuyBtn" class="btn btn-primary" target="_blank" rel="noopener">Buy Pro License Key &mdash; $4.99</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="wrap">
+      <h2 class="sec-title">3-Step Quick Setup</h2>
+      <p class="sec-sub">Install in under a minute with zero accounts required to start.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Chrome Extension</h3>
+          <p>Install <strong>TuneBar &mdash; Game Music Bridge</strong> in Chrome, Edge, or Brave, then open YouTube Music, Spotify Web, or SoundCloud.</p>
+        </div>
+        <div class="card">
+          <h3>2. Windows Overlay or Fabric Mod</h3>
+          <p>Launch the Desktop Overlay for Rocket League, Valorant, and any Borderless game &mdash; or drop the Fabric JAR into Minecraft <code>mods/</code>.</p>
+        </div>
+        <div class="card">
+          <h3>3. Unlock Themes Anytime</h3>
+          <p>Press <strong>F8</strong> anytime to unlock the bar, drag it where you want, or paste your Gumroad key into <strong>Themes / Pro</strong> to enable song colors.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>TuneBar &mdash; Unofficial companion overlay for YouTube Music, Spotify Web &amp; SoundCloud.</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#pricing">Buy Pro</a>
+        <a href="#download">Setup</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

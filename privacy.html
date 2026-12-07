@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TuneBar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-dot"></span>
+        <span>TuneBar</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#pricing">Free vs Pro</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding: 48px 22px; max-width: 780px;">
+    <h1 style="font-size: 2rem; margin-bottom: 10px;">TuneBar Privacy Policy</h1>
+    <p style="color: var(--text-muted); margin-bottom: 26px;">Last updated: December 6, 2026</p>
+
+    <div class="card" style="display: flex; flex-direction: column; gap: 18px;">
+      <div>
+        <h3>1. Local-First Processing</h3>
+        <p>
+          TuneBar reads playback metadata (song title, artist, duration, album artwork URL, playback controls, queue items, and active lyric line)
+          exclusively from supported music tabs open in your browser (<code>music.youtube.com</code>, <code>open.spotify.com</code>, <code>soundcloud.com</code>).
+          This data is transmitted strictly locally over loopback WebSockets (<code>127.0.0.1</code>) to your own Windows Desktop Overlay or Minecraft client.
+        </p>
+      </div>
+
+      <div>
+        <h3>2. Zero Tracking or Analytics</h3>
+        <p>
+          TuneBar does <strong>not</strong> collect, store, sell, or upload your listening history, browsing activity, or personal account data to any external analytics or telemetry server.
+        </p>
+      </div>
+
+      <div>
+        <h3>3. Album Artwork &amp; Color Extraction</h3>
+        <p>
+          When Adaptive Song Colors are enabled, the extension downloads the current track's thumbnail image directly to your browser's local memory to compute dark-glass theme colors. No images are sent to third-party servers.
+        </p>
+      </div>
+
+      <div>
+        <h3>4. Local Storage</h3>
+        <p>
+          Extension preferences (WebSocket ports, enabled targets, selected theme, and cached Pro activation status) are stored locally in <code>chrome.storage.local</code> and your local app config directory.
+        </p>
+      </div>
+
+      <div>
+        <h3>5. Pro License Verification</h3>
+        <p>
+          If you enter a Pro license key, TuneBar sends only the license key and configured product identifier to the payment provider's license API (Gumroad or Lemon Squeezy) over HTTPS strictly to verify license validity.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>TuneBar &mdash; Privacy Policy</div>
+      <div class="footer-links">
+        <a href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
