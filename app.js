@@ -1,9 +1,6 @@
 (() => {
   'use strict';
 
-  // Replace this URL with your live Gumroad product URL before publishing.
-  const GUMROAD_CHECKOUT_URL = 'https://tabmaster31.gumroad.com/l/tunebar-pro';
-
   const PRESETS = {
     neon: {
       title: 'Midnight City Synthwave',
@@ -72,9 +69,6 @@
   let curSec = PRESETS.neon.cur;
   let durSec = PRESETS.neon.dur;
 
-  const buyBtn = document.getElementById('gumroadBuyBtn');
-  if (buyBtn) buyBtn.href = GUMROAD_CHECKOUT_URL;
-
   const el = {
     art: document.getElementById('demoArt'),
     title: document.getElementById('demoTitle'),
@@ -120,8 +114,8 @@
     el.playBtn.innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
 
     el.caption.textContent = isPro
-      ? 'Pro active: TuneBar automatically matches the bar colors to the playing album art.'
-      : 'Free edition: Full controls & overlays included using the Default Dark theme.';
+      ? 'Adaptive preview: TuneBar automatically matches the bar colors to the playing album art.'
+      : 'Default Dark theme: crisp dark styling with full playback controls.';
   }
 
   document.querySelectorAll('#songChips .chip').forEach((btn) => {
